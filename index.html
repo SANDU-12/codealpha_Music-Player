@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07050d">
+  <title>MelodyX -  Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop-glow glow-left"></div><div class="backdrop-glow glow-right"></div>
+  <div class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-symbol">MX</span><span>MelodyX<span class="brand-dot">.</span></span></a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">Discover</button>
+        <button class="nav-item" data-view="library">Library</button>
+        <button class="nav-item" data-view="favorites">Liked songs</button>
+      </nav>
+      <div class="header-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Find a track..." aria-label="Search tracks"></label>
+        <button class="upload-btn" id="uploadTrigger"><span>＋</span> Import music</button>
+        <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="welcome-row">
+        <div>
+          <h1>YOUR PERSONAL<br><span>SOUND SPACE.</span></h1>
+          <p>Enjoy your favourite music, discover new songs, and feel the rhythm wherever you go.</p>
+        </div>
+        <div class="welcome-stats"><span class="stat-orb">♫</span><div><b id="trackCount">0 TRACKS</b><small>IN YOUR COLLECTION</small></div></div>
+      </section>
+
+      <section class="workspace">
+        <div class="library-column">
+          <div class="section-head">
+            <div><span class="section-kicker">YOUR TRACKS</span><h2 id="listTitle"></h2></div>
+            <button class="text-button" id="clearSearch">CLEAR FILTER</button>
+          </div>
+          <div class="track-panel">
+            <div class="track-header"><span>#</span><span>TRACK</span><span>FILE</span><span class="duration-head">TIME</span><span></span></div>
+            <div id="trackList" class="track-list">
+              <div class="empty-state" id="emptyState">
+                <div class="empty-icon">♫</div><h3>It's quiet in here.</h3>
+                <p>Bring your favourite audio into your collection.</p>
+                <button class="outline-button" id="emptyUpload">＋ Import your music</button>
+              </div>
+            </div>
+          </div>
+         
+        </div>
+
+        <aside class="visual-column">
+          <div class="visual-top"><span class="section-kicker">NOW PLAYING</span></div>
+          <div class="record-stage">
+            <div class="record-halo halo-a"></div><div class="record-halo halo-b"></div>
+            <div class="large-record"><div class="record-label"><span>♫</span></div></div>
+            <div class="record-star star-a">✦</div><div class="record-star star-b">✧</div>
+          </div>
+          <div class="visual-track">
+            <div><span class="section-kicker">CURRENT SELECTION</span></div>
+            <span class="equalizer"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="visual-divider"></div>
+          <button class="visual-import" id="heroUpload"><span>＋</span> Add more music <b></b></button>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <section class="player-dock" aria-label="Music player controls">
+    <div class="dock-track">
+      <div class="dock-art" id="nowCover"><span>♫</span></div>
+      <div class="dock-meta"><b id="nowTitle">Nothing playing</b><small id="nowArtist">Choose a track to begin</small></div>
+      <button class="like-now" id="likeNow" aria-label="Like current track">♡</button>
+    </div>
+    <div class="dock-controls">
+      <div class="control-line">
+        <button class="control-btn" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">⤨</button>
+        <button class="control-btn" id="prevBtn" aria-label="Previous track" title="Previous">◂</button>
+        <button class="play-btn" id="playBtn" aria-label="Play">▶</button>
+        <button class="control-btn" id="nextBtn" aria-label="Next track" title="Next">▸</button>
+        <button class="control-btn" id="repeatBtn" aria-label="Repeat" title="Repeat">↻</button>
+      </div>
+      <div class="progress-line"><span id="currentTime">0:00</span><input type="range" id="progress" min="0" max="100" value="0" aria-label="Track progress"><span id="duration">0:00</span></div>
+    </div>
+    <div class="dock-volume"><span>◖</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"><button id="muteBtn" class="control-btn" aria-label="Mute">⌁</button></div>
+  </section>
+  <audio id="audio"></audio>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+  <script>
+    // Keep the large visual panel synchronized with the dock player.
+    const syncVisual = () => {
+      const title = document.getElementById('nowTitle');
+      const artist = document.getElementById('nowArtist');
+      document.getElementById('visualTitle').textContent = title.textContent;
+      document.getElementById('visualArtist').textContent = artist.textContent;
+    };
+    const visualObserver = new MutationObserver(syncVisual);
+    visualObserver.observe(document.getElementById('nowTitle'), {childList:true,subtree:true,characterData:true});
+    visualObserver.observe(document.getElementById('nowArtist'), {childList:true,subtree:true,characterData:true});
+  </script>
+</body>
+</html>
